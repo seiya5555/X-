@@ -1,0 +1,21 @@
+# チャンネル設定(未確定の項目は null。着手前にユーザー確認)
+channel:
+  name: null
+  language: ja            # まず日本語で実証。英語は60日後に別チャンネルで検討
+  formats: [news_explainer, data_story]   # 型A / 型B
+  niche: null             # 候補: AI×科学・数学 / AI速報 / データストーリー(助言型の金融は避ける)
+  audience_setting: not_for_kids
+  adsense:
+    one_account_per_channel: true
+    account_id: null
+  residence_country: null # YPP対象地域か要確認
+publishing:
+  cadence_per_week: 2     # 品質優先。上限を超えない
+  human_approval_required: true   # 投稿前の人間承認は必須
+  ai_disclosure_default: auto     # yt-policy が判定
+forbidden:
+  - 他者の台本・映像・構成の丸写し
+  - AIペルソナによる金融/健康/法律の助言
+  - 出典のない数値・固有名詞
+budget:
+  per_video_cost_cap_usd: null    # 生成クレジットの上限(要決定)
