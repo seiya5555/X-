@@ -1,7 +1,9 @@
 import React from "react";
 import {Composition} from "remotion";
 import {Video, Props, totalFrames} from "./Video";
+import "@fontsource/noto-sans-jp/900.css";
 import {Thumb, TProps} from "./Thumb";
+import {Sheet} from "./Character";
 import scenes from "../scenes.proto.json";
 
 const FPS = 30;
@@ -10,4 +12,5 @@ export const Root: React.FC = () => (<>
   <Composition id="Main" component={Video} width={1920} height={1080} fps={FPS}
     durationInFrames={totalFrames(scenes as any, FPS)} defaultProps={{scenes: scenes as any} as Props}/>
   <Composition id="Thumb" component={Thumb} width={1280} height={720} fps={FPS} durationInFrames={1} defaultProps={dthumb}/>
+  <Composition id="Sheet" component={Sheet} width={1920} height={1080} fps={FPS} durationInFrames={1}/>
 </>);
