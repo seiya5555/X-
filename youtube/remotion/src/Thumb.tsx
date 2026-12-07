@@ -1,6 +1,8 @@
 import React from "react";
 import {AbsoluteFill} from "remotion";
 import "@fontsource/noto-sans-jp/900.css";
+import {Character, Mood, Pose} from "./Character";
+const MAP: Record<TProps["pose"], [Mood, Pose]> = {think: ["think", "chin"], shock: ["shock", "shock"], smug: ["smug", "stand"], idea: ["idea", "point"]};
 
 const INK = "#0d0d0d", RED = "#d3202b", GOLD = "#ffc928", GOLD_D = "#c98600", WHITE = "#ffffff";
 export type TProps = {
@@ -17,36 +19,6 @@ const Line: React.FC<{parts: [string, string?][]; size: number}> = ({parts, size
 );
 
 const ol = (d: string, w: number) => <path d={d} stroke={INK} strokeWidth={w} strokeLinecap="round" strokeLinejoin="round" fill="none"/>;
-
-const Hero: React.FC<{pose: TProps["pose"]}> = ({pose}) => {
-  // 原点=頭の中心。机の天面は y=+190 付近
-  const eyeY = -6;
-  return (<g>
-    {/* 肩〜胴(机に隠れる) */}
-    <path d="M-170 300 Q-175 150 -90 118 L90 118 Q175 150 170 300 Z" fill={INK}/>
-    {/* 首 */}
-    <rect x={-34} y={96} width={68} height={50} fill={INK}/>
-    {/* 腕 */}
-    {pose === "think" && (<>{ol("M-130 210 Q-200 110 -48 118", 56)}{ol("M130 210 Q200 110 48 118", 56)}<rect x={-62} y={96} width={124} height={48} rx={24} fill={INK}/></>)}
-    {pose === "shock" && (<>{ol("M-120 200 L-230 70 L-250 -40", 56)}{ol("M120 200 L230 70 L250 -40", 56)}<circle cx={-252} cy={-52} r={34} fill={INK}/><circle cx={252} cy={-52} r={34} fill={INK}/></>)}
-    {pose === "smug" && (<>{ol("M-120 200 Q-200 120 -150 40", 56)}{ol("M120 200 Q210 100 120 -30 L60 -70", 56)}<circle cx={-146} cy={28} r={32} fill={INK}/></>)}
-    {pose === "idea" && (<>{ol("M-120 200 Q-190 140 -170 90", 56)}{ol("M120 200 L220 90 L210 -30", 56)}<circle cx={210} cy={-44} r={34} fill={INK}/></>)}
-    {/* コイン頭 */}
-    <circle cx={0} cy={0} r={126} fill={INK}/>
-    <circle cx={0} cy={0} r={114} fill={GOLD}/>
-    <circle cx={0} cy={0} r={92} fill="none" stroke={GOLD_D} strokeWidth={6}/>
-    <path d="M-80 -70 A104 104 0 0 1 -20 -108" stroke="#fff4b8" strokeWidth={12} strokeLinecap="round" fill="none"/>
-    
-    {/* 目(白抜きで感情を出す) */}
-    {[-42, 42].map((dx) => (<g key={dx}><ellipse cx={dx} cy={eyeY} rx={25} ry={pose === "shock" ? 32 : 27} fill={WHITE} stroke={INK} strokeWidth={5}/><circle cx={dx + (pose === "think" ? -4 : 0)} cy={eyeY + (pose === "think" ? 5 : 0)} r={pose === "shock" ? 7 : 11} fill={INK}/></g>))}
-    {pose === "think" && <>{ol("M-74 -46 L-22 -38", 9)}{ol("M74 -46 L22 -38", 9)}</>}
-    {pose === "shock" && <>{ol("M-76 -52 L-24 -62", 9)}{ol("M76 -52 L24 -62", 9)}<ellipse cx={0} cy={56} rx={16} ry={22} fill={INK}/></>}
-    {pose === "smug" && <>{ol("M-76 -44 L-24 -52", 9)}{ol("M76 -52 L24 -44", 9)}{ol("M-26 50 Q12 66 40 36", 9)}</>}
-    {pose === "idea" && <>{ol("M-20 56 Q0 70 20 56", 9)}<circle cx={160} cy={-96} r={30} fill={GOLD} stroke={INK} strokeWidth={6}/>{ol("M160 -134 V-148 M194 -120 L206 -130 M126 -120 L114 -130", 8)}</>}
-    {/* 汗・集中線 */}
-    {(pose === "think" || pose === "shock") && <>{ol("M-170 -70 L-146 -108", 10)}{ol("M170 -70 L146 -108", 10)}{ol("M-196 -20 L-168 -42", 10)}{ol("M196 -20 L168 -42", 10)}</>}
-  </g>);
-};
 
 const Props: React.FC<{prop: TProps["prop"]}> = ({prop}) => {
   const book = (x: number, y: number, w: number, h: number, fill = WHITE) => <rect x={x} y={y} width={w} height={h} rx={5} fill={fill} stroke={INK} strokeWidth={7}/>;
@@ -75,7 +47,7 @@ export const Thumb: React.FC<TProps> = ({l1, l2, pose, prop}) => (
     <div style={{position: "absolute", top: 26, width: "100%"}}><Line parts={l1} size={104}/><Line parts={l2} size={118}/></div>
     <svg width={1280} height={720} style={{position: "absolute", inset: 0}}>
       <Props prop={prop}/>
-      <g transform="translate(640 428) scale(1.05)"><Hero pose={pose}/></g>
+      <Character x={640} y={452} s={0.95} mood={MAP[pose][0]} pose={MAP[pose][1]}/>
       <rect x={0} y={640} width={1280} height={80} fill={INK}/>
     </svg>
   </AbsoluteFill>
