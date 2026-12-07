@@ -3,7 +3,7 @@ channel:
   name: null
   language: ja            # まず日本語で実証。英語は60日後に別チャンネルで検討
   formats: [data_story]   # 型B を主軸(約10分)。型Aは後日
-  niche: 老後・年金・家計のお金 × 公的統計/論文のデータ検証   # 2026-12-05 実測で決定。個別商品の推奨・投資助言はしない
+  niche: お金の行動心理 × 公的統計/研究のデータ検証(貯金できない心理・老後不安・買い物の心理など、広い層向け)   # 2026-12-07 ユーザー選択。年金統計は素材の一つ。個別商品の推奨・投資助言はしない
   target_length_min: [9, 12]
   residence: Japan        # まず日本。米国展開は後日
   audience_setting: not_for_kids
