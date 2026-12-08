@@ -11,3 +11,10 @@ venv/
 dist/
 build/
 .pytest_cache/
+youtube/out/test/
+youtube/out/v002/audio/
+youtube/out/v002/*.mp4
+youtube/out/v002/props.json
+youtube/out/v003/audio/
+youtube/out/v003/*.mp4
+youtube/out/v003/props.json
